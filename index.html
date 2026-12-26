@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Internship Diary Manager | G R Yashraj Gowda (4PM24CS044)</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Internship Diary Manager</h1>
+    <p>BCS504L Web Technology Lab &mdash; Dynamic Application | G R Yashraj Gowda (4PM24CS044)</p>
+  </header>
+
+  <main class="container">
+    <!-- Overall Progress Card -->
+    <section class="card">
+      <div class="progress-header">
+        <h2>Overall Progress</h2>
+        <span id="progressText" class="progress-text">0 / 15 Weeks Completed (0%)</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill" style="width: 0%;"></div>
+      </div>
+    </section>
+
+    <!-- Add Weekly Entry Card -->
+    <section class="card">
+      <h2 id="formTitle">Add Weekly Entry</h2>
+      <form id="diaryForm">
+        <input type="hidden" id="editId" />
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="week">Week Number (1&ndash;15) *</label>
+            <input type="number" id="week" min="1" max="15" placeholder="e.g., 1" required />
+          </div>
+
+          <div class="field">
+            <label for="startDate">Start Date *</label>
+            <input type="date" id="startDate" required />
+          </div>
+
+          <div class="field">
+            <label for="endDate">End Date *</label>
+            <input type="date" id="endDate" required />
+          </div>
+
+          <div class="field">
+            <label for="po">Program Outcome (PO) *</label>
+            <select id="po" required>
+              <option value="">-- Select PO --</option>
+              <option value="PO1">PO1 - Engineering Knowledge</option>
+              <option value="PO2">PO2 - Problem Analysis</option>
+              <option value="PO3">PO3 - Design/Development</option>
+              <option value="PO4">PO4 - Investigations</option>
+              <option value="PO5">PO5 - Modern Tool Usage</option>
+              <option value="PO6">PO6 - Engineer and Society</option>
+              <option value="PO7">PO7 - Environment &amp; Sustainability</option>
+              <option value="PO8">PO8 - Ethics</option>
+              <option value="PO9">PO9 - Individual &amp; Team Work</option>
+              <option value="PO10">PO10 - Communication</option>
+              <option value="PO11">PO11 - Project Management</option>
+              <option value="PO12">PO12 - Life-long Learning</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top: 1rem;">
+          <label for="activities">Tasks &amp; Activities Completed *</label>
+          <textarea
+            id="activities"
+            rows="3"
+            placeholder="Describe the technical tasks, tools used, and milestones achieved this week..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-navy" id="submitBtn">Add Entry</button>
+          <button type="button" class="btn-outline" id="cancelBtn" style="display: none;">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Saved Entries Card -->
+    <section class="card">
+      <div class="entries-header">
+        <h2>Saved Entries</h2>
+        <div class="toolbar">
+          <input type="text" id="searchInput" placeholder="Search activities or week..." />
+          <select id="poFilter">
+            <option value="all">All POs</option>
+            <option value="PO1">PO1</option>
+            <option value="PO2">PO2</option>
+            <option value="PO3">PO3</option>
+            <option value="PO4">PO4</option>
+            <option value="PO5">PO5</option>
+            <option value="PO6">PO6</option>
+            <option value="PO7">PO7</option>
+            <option value="PO8">PO8</option>
+            <option value="PO9">PO9</option>
+            <option value="PO10">PO10</option>
+            <option value="PO11">PO11</option>
+            <option value="PO12">PO12</option>
+          </select>
+          <button type="button" class="btn-outline" id="exportJsonBtn">Export JSON</button>
+          <button type="button" class="btn-outline" id="exportCsvBtn">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Week</th>
+              <th>Dates</th>
+              <th>Activities</th>
+              <th>PO</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="entriesBody"></tbody>
+        </table>
+      </div>
+      <div id="emptyState" class="empty-state">
+        No diary entries yet. Add your first week above.
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    &copy; 2026&ndash;2027 G R Yashraj Gowda (4PM24CS044) | Dept. of CSE, PESITM, Shivamogga
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
